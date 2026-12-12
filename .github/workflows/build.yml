@@ -47,7 +47,7 @@ jobs:
           make O=out ARCH=arm64 mistperf_nh_defconfig
           ./scripts/config --file out/.config -d SCHED_CASS -e SCHED_WALT -e SCHED_CORE_CTL
           make O=out ARCH=arm64 olddefconfig
-          make -j$(nproc) O=out ARCH=arm64 Image.gz \
+          make -j$(nproc) O=out ARCH=arm64 Image.gz qcom/sdmmagpie.dtb qcom/sdmmagpiep.dtb \
             CC=clang \
             CLANG_TRIPLE=aarch64-linux-gnu- \
             CROSS_COMPILE=aarch64-linux-android- \
@@ -68,6 +68,7 @@ jobs:
           sed -i 's|BLOCK=/dev/block/platform/omap/omap_hsmmc.0/by-name/boot;|BLOCK=/dev/block/bootdevice/by-name/boot;|g' AnyKernel3/anykernel.sh
           sed -i 's/IS_SLOT_DEVICE=0;/IS_SLOT_DEVICE=0;\nPATCH_VBMETA_FLAG=auto;/g' AnyKernel3/anykernel.sh
           cp out/arch/arm64/boot/Image.gz AnyKernel3/
+          cat out/arch/arm64/boot/dts/qcom/sdmmagpie*.dtb > AnyKernel3/dtb
           cd AnyKernel3
           zip -r9 ../Surya-A17-NetHunter-Kernel.zip . -x '.git/*' 'README.md' '*placeholder'
 
