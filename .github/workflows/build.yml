@@ -45,6 +45,7 @@ jobs:
           export PATH="$PWD/toolchain/clang/bin:$PATH"
           sed -i '/usb-can-2-module/d' drivers/net/can/Kconfig
           make O=out ARCH=arm64 mistperf_nh_defconfig
+          ./scripts/config --file out/.config -d SCHED_CASS -e SCHED_WALT -e SCHED_CORE_CTL
           make O=out ARCH=arm64 olddefconfig
           make -j$(nproc) O=out ARCH=arm64 \
             CC=clang \
