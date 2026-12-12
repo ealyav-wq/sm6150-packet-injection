@@ -46,7 +46,7 @@ jobs:
           sed -i '/usb-can-2-module/d' drivers/net/can/Kconfig
           make O=out ARCH=arm64 mistperf_nh_defconfig
           make O=out ARCH=arm64 olddefconfig
-          make -j2 O=out ARCH=arm64 \
+          make -j$(nproc) O=out ARCH=arm64 \
             CC=clang \
             CLANG_TRIPLE=aarch64-linux-gnu- \
             CROSS_COMPILE=aarch64-linux-android- \
@@ -61,7 +61,7 @@ jobs:
         run: |
           set -euo pipefail
           rm -rf AnyKernel3
-          git clone --depth=1 https://github.com/osm0sis/AnyKernel3.git AnyKernel3
+          gh repo clone osm0sis/AnyKernel3 AnyKernel3 -- --depth=1
           test -f out/arch/arm64/boot/Image.gz
           sed -i 's/do.devicecheck=1/do.devicecheck=0/g' AnyKernel3/anykernel.sh
           sed -i 's|BLOCK=/dev/block/platform/omap/omap_hsmmc.0/by-name/boot;|BLOCK=/dev/block/bootdevice/by-name/boot;|g' AnyKernel3/anykernel.sh
